@@ -28,6 +28,14 @@
        console.log(curso.nome);
    RESULTADO ESPERADO (exemplo): Duda / 19 / Santo Amaro */
 // ✍️ SOLUÇÃO DA DUPLA:
+let dev = {
+  nome: "igor",
+  idade: 29,
+  bairro: "Campo belo"
+};
+console.log(dev.nome);
+console.log(dev.idade);
+console.log(dev.bairro);   
 
 
 /* ═══ EXERCÍCIO 2 — 🎉 Conseguiu o estágio! ═══
@@ -38,6 +46,10 @@
    DICA: objeto.novaPropriedade = valor;
    RESULTADO ESPERADO: TechSA / 1200 */
 // ✍️ SOLUÇÃO DA DUPLA:
+dev.empresa = "TechSA";
+dev.bolsa = 1200;
+console.log(dev.empresa);
+console.log(dev.bolsa);
 
 
 /* ═══ EXERCÍCIO 3 — 🎤 Elevator pitch (objeto + função) ═══
@@ -49,6 +61,10 @@
    RESULTADO ESPERADO (exemplo):
    Sou Duda, de Santo Amaro, dev em formação! */
 // ✍️ SOLUÇÃO DA DUPLA:
+function apresentar(p) {
+  return `Sou ${p.nome}, de ${p.bairro}, dev em formação!`;
+}
+console.log(apresentar(dev));
 
 
 /* ═══ EXERCÍCIO 4 — 🍕 O carrinho da pizza (array de objetos) ═══
@@ -63,6 +79,11 @@ let carrinho = [
    DICA: o preço de cada posição é  carrinho[i].preco
    RESULTADO ESPERADO: Total do pedido: R$ 80 */
 // ✍️ SOLUÇÃO DA DUPLA:
+let total = 0;
+for (let i = 0; i < carrinho.length; i++) {
+  total += carrinho[i].preco;
+}
+console.log(`Total do pedido: R$ ${total}`);
 
 
 /* ═══ EXERCÍCIO 5 — 📦 Objeto vira texto (stringify) ═══
@@ -73,6 +94,8 @@ let carrinho = [
    RESULTADO ESPERADO (exemplo):
    {"nome":"Duda","idade":19,"bairro":"Santo Amaro","empresa":"TechSA","bolsa":1200} */
 // ✍️ SOLUÇÃO DA DUPLA:
+let devJSON = JSON.stringify(dev);
+console.log(devJSON);
 
 
 /* ═══ EXERCÍCIO 6 — 📬 Texto vira objeto (parse) ═══
@@ -83,6 +106,8 @@ let respostaAPI = '{"vaga":"Dev Júnior","salario":2200,"local":"Santo Amaro"}';
    DICA: no TEXTO o ponto não funciona; no OBJETO, sim.
    RESULTADO ESPERADO: 💼 Dev Júnior em Santo Amaro — R$ 2200 */
 // ✍️ SOLUÇÃO DA DUPLA:
+let vaga = JSON.parse(respostaAPI);
+console.log(`💼 ${vaga.vaga} em ${vaga.local} — R$ ${vaga.salario}`);
 
 
 /* ═══ EXERCÍCIO 7 — 💾 Sobrevivendo ao F5 (setItem/getItem) ═══
@@ -92,6 +117,9 @@ let respostaAPI = '{"vaga":"Dev Júnior","salario":2200,"local":"Santo Amaro"}';
    e mostre. Depois: APERTE F5 TRÊS VEZES e vejam continuar lá.
    RESULTADO ESPERADO: seu nome — mesmo depois do F5! 🤯 */
 // ✍️ SOLUÇÃO DA DUPLA:
+   localStorage.setItem("nome", "igor");
+   console.log(localStorage.getItem("nome"));
+
 
 
 /* ═══ EXERCÍCIO 8 — 💾 O objeto que não morre ═══
@@ -107,6 +135,9 @@ let respostaAPI = '{"vaga":"Dev Júnior","salario":2200,"local":"Santo Amaro"}';
          LER:     getItem + JSON.parse
    RESULTADO ESPERADO: TechSA */
 // ✍️ SOLUÇÃO DA DUPLA:
+localStorage.setItem("dev", JSON.stringify(dev));
+let devVoltou = JSON.parse(localStorage.getItem("dev"));
+console.log(devVoltou.empresa);
 
 
 /* ═══ EXERCÍCIO 9 — 🕳️ null: a chave que não existe ═══
@@ -136,6 +167,10 @@ console.log(localStorage.getItem("chaveFantasma"));
    DICA: Number(null) vale 0 — a primeira visita já funciona.
    RESULTADO ESPERADO: Visita nº 1, e crescendo a cada F5 */
 // ✍️ SOLUÇÃO DA DUPLA:
+let visitas = Number(localStorage.getItem("visitas"));
+visitas++;
+localStorage.setItem("visitas", visitas);
+console.log(`Visita nº ${visitas}`);
 
 
 /* ═══ EXERCÍCIO 11 — 🐛 CONSERTE: o erro que grita ═══
@@ -144,6 +179,9 @@ console.log(localStorage.getItem("chaveFantasma"));
    RESULTADO ESPERADO: 🎮 Bora jogar, Vitor! */
 // console.log("🎮 Bora jogar, " + nomeJogador + "!");
 // ✍️ SOLUÇÃO DA DUPLA (o conserto vem ANTES da linha acima):
+let nomeJogador = "Vitor";
+console.log("🎮 Bora jogar, " + nomeJogador + "!");
+
 
 
 /* ═══ EXERCÍCIO 12 — 🐛 CONSERTE: o bug mudo ═══
@@ -155,6 +193,10 @@ let parte2 = 40;
 let vaquinha = parte1 + parte2;
 console.log("Vaquinha: R$ " + vaquinha);
 // ✍️ SOLUÇÃO DA DUPLA (mostre a vaquinha CERTA):
+
+let parte1Num = Number(parte1);
+let vaquinhaCerta = parte1Num + parte2;
+console.log("Vaquinha: R$ " + vaquinhaCerta);
 
 
 /* ═══ EXERCÍCIO 13 — 🛡️ O airbag (try/catch) ═══
@@ -168,6 +210,13 @@ let jsonCortado = '{"vaga":"Dev Júnior","sal';
        try { ...o perigoso... } catch (erro) { ...o plano B... }
    RESULTADO ESPERADO: ⚠️ Resposta corrompida, tente de novo: ... */
 // ✍️ SOLUÇÃO DA DUPLA:
+
+try {
+   let vaga = JSON.parse(jsonCortado);
+   console.log(`💼 ${vaga.vaga} em ${vaga.local} — R$ ${vaga.salario}`);
+} catch (erro) {
+   console.log("⚠️ Resposta corrompida, tente de novo: " + erro.message);
+}
 
 
 /* ═══ EXERCÍCIO 14 — 🛡️ O segurança na porta (validação) ═══
@@ -187,6 +236,25 @@ let jsonCortado = '{"vaga":"Dev Júnior","sal';
    RESULTADO ESPERADO:
    ⚠️ Campo vazio / ⚠️ Isso não é número / ⚠️ Valor tem que ser positivo / ✅ Recarga de R$ 20 */
 // ✍️ SOLUÇÃO DA DUPLA:
+
+function validarRecarga(texto) {
+   if (texto === "") {
+      return "⚠️ Campo vazio";
+   }
+   if (isNaN(Number(texto))) {
+      return "⚠️ Isso não é número";
+   }
+   if (Number(texto) <= 0) {
+      return "⚠️ Valor tem que ser positivo";
+   }
+   return "✅ Recarga de R$ " + Number(texto);
+}
+
+console.log(validarRecarga(""));   
+console.log(validarRecarga("abc")); 
+console.log(validarRecarga("-5"));  
+console.log(validarRecarga("20"));  
+
 
 
 /* ═══ EXERCÍCIO 15 — 🏆 DESAFIO DA DUPLA: o pedido blindado ═══
@@ -208,6 +276,26 @@ let jsonCortado = '{"vaga":"Dev Júnior","sal';
        lerPedido('[]')
    RESULTADO ESPERADO: Total: R$ 72 / ⚠️ Pedido inválido / ⚠️ Pedido vazio */
 // ✍️ SOLUÇÃO DA DUPLA:
+
+function lerPedido(texto) {
+   try {
+      let pedido = JSON.parse(texto);
+      if (pedido.length === 0) {
+         return "⚠️ Pedido vazio";
+      }
+      let total = 0;
+      for (let i = 0; i < pedido.length; i++) {
+         total += pedido[i].preco;
+      }
+      return "Total: R$ " + total;
+   } catch (erro) {
+      return "⚠️ Pedido inválido";
+   }
+}
+
+console.log(lerPedido('[{"item":"Pizza","preco":60},{"item":"Refri","preco":12}]')); // Total: R$ 72
+console.log(lerPedido('{quebrado')); 
+console.log(lerPedido('[]')); 
 
 
 
