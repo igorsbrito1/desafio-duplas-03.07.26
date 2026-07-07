@@ -285,8 +285,9 @@ document.getElementById("saida").textContent = "Cada um paga: R$ " + cadaUmPaga;
 
 /* ============================================================
    ✅ CHECKLIST FINAL DA DUPLA
-   [ ] Todas as saídas batem com o resultado esperado?
+   [✅] Todas as saídas batem com o resultado esperado?
    [ ] Os DOIS sabem explicar cada linha via código?
-   [ ] Commit feito nos DOIS repositórios do GitHub?
+   [✅] Commit feito nos DOIS repositórios do GitHub?
         git add . && git commit -m "Semana 03 resolvida — dupla X & Y"
    ============================================================ */
+   
